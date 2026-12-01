@@ -9,7 +9,8 @@ Prepared 1 December 2026. This report combines MTA ridership, MTA origin-destina
 3. **Midtown dominates the busiest OD pairs**, with Grand Central at one end of nearly every one. Outside Manhattan the busiest flows run along the 7 line in Queens (Flushing, Junction Blvd, 111 St, Jackson Heights).
 4. **The clearest existing gaps are short trips that need a transfer.** Flushing to Forest Hills, Rego Park, Kew Gardens and Woodhaven is 2.6-3.1 miles in a straight line but takes 24-29 minutes with a transfer. Crown Heights-Utica to Flatbush Av-Brooklyn College is 2.6 miles and 24 minutes with a transfer.
 5. **A/B test: Manhattan and outer-borough stations behave the same.** Ridership growth and recovery are statistically indistinguishable. Outer boroughs account for about 88% of new-building units filed since 2022 (7.4 times Manhattan), or 14.5 vs 8.2 units per 1,000 residents.
-6. **Top unplanned opportunities:** Utica Ave, Queens 7 line capacity and a Flushing-Queens Blvd link, and Lexington relief west of 125th St.
+6. **Bus conversion:** the best candidate is Flushing-Jamaica, where five overlapping bus routes carry about 57K boardings a day with no direct subway link. Utica Ave is second.
+7. **Top unplanned opportunities:** Utica Ave, Queens 7 line capacity and a Flushing-Queens Blvd link, and Lexington relief west of 125th St.
 
 ## Data and method
 
@@ -111,6 +112,27 @@ In 2025 alone Manhattan filed 4,344 units against 38,038 in the outer boroughs, 
 | 7 | Interborough Express | In design | Already moving |
 | 8 | Bronx access | Penn Access 2027 | Weak demand, new service arriving |
 
+## Bus routes that could become rail or light rail
+
+**Method.** Boardings by route for October 2025 come from the MTA Bus Hourly Ridership dataset (data.ny.gov `gxb3-akrn`). Local and Select Bus Service (SBS) variants are combined, and daily figures are monthly boardings divided by 31 (`data/bus_routes_oct2025_top40.csv`). The screen is my judgment, not an engineering study. It weighs demand, the subway ridership at each end of the corridor, whether a right-of-way or prior study exists, and cost realism. I did not assess street width, curves, utilities or stop spacing.
+
+**What the numbers say.** The MTA's 2025 annual top 10 is M15 (11.96M), Q58 (6.23M), Bx12 (6.01M), B6 (5.73M), B46 (5.46M), B82 (5.38M), M14A/D (5.22M), B44 (5.10M), Q27 (4.89M) and Q44 (4.83M). In October 2025 only the M15 exceeded 20,000 boardings a day (about 33,400). Every other route was at 16,000 or below. So rail-scale demand has to come from corridors where several routes overlap, not from any single route. Routes also changed in 2025 with the Queens Bus Network Redesign, so Queens numbers don't compare cleanly with earlier years.
+
+**Check on older figures.** The MTA's Utica study cites about 44,000 daily B46 riders. October 2025 shows about 13,600 a day, roughly a third of that. The older number likely predates the pandemic and the bus-network changes, so the demand case for Utica should use current counts.
+
+| Rank | Corridor | Routes (Oct 2025 boardings per day) | Anchors and existing groundwork | Screening call |
+|---|---|---|---|---|
+| 1 | **Flushing-Jamaica** | Q25 (16.0K), Q44 (14.2K), Q17 (10.0K), Q20 (8.6K), Q65 (8.5K): about 57K combined, with overlap likely | Flushing-Main St (45K weekday entries) and Jamaica Center (22K) at the ends, with no direct subway between them. The city's bus plan already lists Kissena Blvd/Union St/Parsons Blvd and the Bronx-Flushing-Jamaica corridor | **Best candidate.** Strong demand, link missing in the rail network. Light rail or BRT. Verify the five routes against route shapes first. |
+| 2 | **Utica Ave** | B46 (13.6K) | MTA's study evaluated BRT or light rail for B46, and the Utica Av station was reportedly built with room for an extension. The MTA scored a subway extension middling on cost and gave BRT higher marks. Anchors: Crown Hts-Utica (17K), Utica Av A/C (10.8K) | **Strong.** BRT first, rail later if demand holds. |
+| 3 | **Nostrand / Flatbush Ave** | B44 (12.7K), B41 (10.6K): about 23K combined | Ends at Flatbush Av-Brooklyn College (13K entries, 66% of 2019). A Nostrand extension has been floated and dropped | **Medium.** Subway-scale cost for 23K a day. |
+| 4 | **Woodhaven / Cross Bay Blvd** | Q53 (7.3K) | The abandoned Rockaway Beach Branch right-of-way is on the MTA's list of expansion projects | **Medium.** Rail on an existing right-of-way is feasible, but demand is modest. |
+| 5 | **Fordham Rd / Pelham Pkwy** | Bx12 (12.4K) | Bx12 had 6.0M riders in 2025 against 13.0M in 2019. The city advanced its first Bronx busway in July 2026 | **Low.** Demand has fallen and a busway is already moving. |
+| 6 | **Second Ave / M15** | M15 (33.4K) | The Second Ave Subway already parallels it in the Upper East Side. Phase 3 ranked 9th of 25 in the MTA's comparative evaluation | **Not a conversion.** This is a case for finishing the subway. |
+| 7 | **Manhattan crosstowns** | M86 (12.6K), M96 (9.0K), M79 (7.6K), M23, M42 | No plan | **Low.** Real demand, but the cost would be subway-scale. |
+| 8 | **Staten Island North Shore** | Not pulled | An abandoned right-of-way exists, but the MTA chose BRT over light rail ($350M+) | **Low** for rail. |
+
+**What this adds to the main ranking.** Flushing-Jamaica did not appear in the earlier station or OD work, because the pairs were small. The bus data shows why: demand is spread across five overlapping routes, with nothing rail-based to capture it. It belongs alongside Utica Ave near the top of the list.
+
 ## Limitations
 
 - **Travel-time model.** It only allows transfers inside a station complex, so out-of-system walking transfers are missed (Jamaica-179 St to Jamaica Center is probably affected). Lower Manhattan complexes mapped poorly: Prince St to WTC shows two transfers when the R/W run direct. I treat those rows as low confidence and don't base conclusions on them.
@@ -137,6 +159,11 @@ In 2025 alone Manhattan filed 4,344 units against 38,038 in the outer boroughs, 
 - [Interborough Express](https://ibx.mta.info/)
 - [Penn Station Access](https://mta.info/project/penn-station-access)
 - [Utica Avenue Transit Improvements Study](https://www.mta.info/project/utica-avenue-transit-improvements-study)
+- [MTA Bus Hourly Ridership: Beginning 2025](https://data.ny.gov/d/gxb3-akrn)
+- [MTA 2025 subway and bus ridership](https://www.mta.info/agency/new-york-city-transit/ridership/2025)
+- [MTA 20-Year Needs Assessment, expansion projects](https://future.mta.info/expand)
+- [NYC Bus Action Plan project list](https://www.nyc.gov/html/brt/html/plan/plan.shtml)
+- [Staten Island North Shore BRT](https://mta.info/project/staten-island-north-shore-bus-rapid-transit)
 - [OneLIC plan approved (6sqft)](https://www.6sqft.com/14700-homes-long-island-city-rezoning-approved/?p=226465)
 - [Atlantic Avenue plan approved](https://www.nyc.gov/mayors-office/news/2025/05/mayor-adams-celebrates-city-council-approval-administration-s-plan-create-4-600-new-homes)
 - [City of Yes first-year housing production (6sqft)](https://www.6sqft.com/?p=228212)
